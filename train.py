@@ -10,32 +10,58 @@ Functional performance (FAQTOTAL)
 Clinical summaries (CDSUM)
 Demographic and educational information (age, gender, education, race)
 Model performance:
-Accuracy: 93.3%
-Precision/Recall balanced across diagnostic categories (CN, MCI, AD)
-Based on over 3,000 patient records
-⚠️ For research use only. Not intended for clinical diagnosis or treatment decisions.
+📌 MOCA median: 30.0
+✅ Train shape: (2615, 8), Test shape: (654, 8)
+
+🔹 Training RandomForest...
+RandomForest Accuracy: 0.9312
+              precision    recall  f1-score   support
+
+           0       0.96      0.96      0.96       346
+           1       0.89      0.94      0.91       248
+           2       0.96      0.77      0.85        60
+
+    accuracy                           0.93       654
+   macro avg       0.94      0.89      0.91       654
+weighted avg       0.93      0.93      0.93       654
+
+
+🔹 Training LogisticRegression...
+LogisticRegression Accuracy: 0.8899
+              precision    recall  f1-score   support
+
+           0       0.94      0.95      0.94       346
+           1       0.89      0.81      0.85       248
+           2       0.67      0.88      0.76        60
+
+    accuracy                           0.89       654
+   macro avg       0.83      0.88      0.85       654
+weighted avg       0.90      0.89      0.89       654
 
 
 🔹 Training XGBoost...
-XGBoost Accuracy: 0.9327
+XGBoost Accuracy: 0.9251
               precision    recall  f1-score   support
 
-           0       0.96      0.95      0.95       346
-           1       0.90      0.93      0.91       248
-           2       0.93      0.87      0.90        60
+           0       0.95      0.95      0.95       346
+           1       0.89      0.92      0.90       248
+           2       0.92      0.82      0.87        60
 
     accuracy                           0.93       654
-   macro avg       0.93      0.91      0.92       654
-weighted avg       0.93      0.93      0.93       654
+   macro avg       0.92      0.89      0.91       654
+weighted avg       0.93      0.93      0.92       654
 
-🧠 Model Summary: XGBoost Alzheimer Classifier
-✅ Accuracy: ~93% (already impressive)
-✅ AUC: 0.983 → outstanding discrimination ability between the three diagnostic categories
-✅ Sensitivity / Specificity:
-Class	Likely Label	Sensitivity	Specificity	Interpretation
-0	CN (Cognitively Normal)	0.948	0.955	Very good at identifying healthy individuals and avoiding false positives
-1	MCI (Mild Cognitive Impairment)	0.927	0.936	Strong performance in this clinically tricky middle category
-2	AD (Alzheimer’s Disease)	0.867	0.993	Excellent at correctly flagging Alzheimer cases with very low false alarms
+
+✅ Best model (RandomForest) saved as 'alz_model.joblib'
+✅ Preprocessor saved as 'scaler_encoder.pkl'
+Confusion Matrix:
+ [[328  18   0]
+ [ 16 228   4]
+ [  0  11  49]]
+Class 0 → Sensitivity: 0.948, Specificity: 0.948
+Class 1 → Sensitivity: 0.919, Specificity: 0.929
+Class 2 → Sensitivity: 0.817, Specificity: 0.993
+AUC: 0.982
 """
 
 import pandas as pd
